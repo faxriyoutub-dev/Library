@@ -1,0 +1,21 @@
+[scan]
+concurrency = 4
+timeout = 10
+max_files = 20000
+max_input_bytes = 1048576
+exclude = []
+
+[env]
+file = ".env"
+example = ".env.example"
+required = []
+
+[database]
+url_env = "DATABASE_URL"
+
+[dependencies]
+audit_packages = []
+outdated_packages = []
+
+[api]
+endpoints = []

@@ -1,0 +1,32 @@
+[scan]
+concurrency = 4
+timeout = 10
+max_files = 20000
+exclude = ["test-artifacts/"]
+
+[env]
+required = ["APP_ENV", "SECRET_KEY"]
+
+[database]
+url_env = "DATABASE_URL"
+
+[database.pool]
+max_size = 10
+server_limit = 80
+workers = 4
+
+[dependencies]
+outdated_packages = ["httpx"]
+audit_packages = ["httpx"]
+
+[[api.endpoints]]
+url = "https://example.com/health"
+expected_status = [200, 204]
+max_ms = 500
+required_headers = ["content-type"]
+
+[query]
+dialect = "postgres"
+
+[files]
+large_bytes = 10485760

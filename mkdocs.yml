@@ -1,0 +1,15 @@
+site_name: DevDoctor
+site_description: Diagnostics for backend projects
+theme:
+  name: mkdocs
+nav:
+  - Home: index.md
+  - Installation and quick start: installation.md
+  - Command line: cli.md
+  - Python API: python-api.md
+  - Configuration: configuration.md
+  - Modules: modules.md
+  - Plugins: plugins.md
+  - Framework integrations: integrations.md
+  - Security and troubleshooting: troubleshooting.md
+  - Contributing and release: releasing.md

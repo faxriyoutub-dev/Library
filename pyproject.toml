@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "devdoctor-toolkit"
+version = "0.1.0"
+description = "A read-only diagnostic framework for backend projects"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["diagnostics", "cli", "backend", "security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.27,<1",
+  "jsonschema>=4.22,<5",
+  "packaging>=24,<27",
+  "pathspec>=0.12,<2",
+  "referencing>=0.35,<1",
+  "python-dotenv>=1.0,<2",
+  "rich>=13.7,<16",
+  "sqlglot>=27,<30",
+  "tomli>=2,<3; python_version < '3.11'",
+  "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+openapi = ['openapi-spec-validator>=0.9,<0.10']
+postgres = ["psycopg[binary]>=3.2,<4"]
+mysql = ["PyMySQL[rsa]>=1.1,<2"]
+mongo = ["pymongo>=4.9,<5"]
+redis = ["redis>=5.2,<8"]
+audit = ["bandit>=1.8,<2", "pip-audit>=2.9,<3"]
+dev = ["build>=1.2,<2", "mypy>=1.15,<3", "pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "types-jsonschema>=4.23,<5", "pre-commit>=4,<5", "mkdocs>=1.6,<2", "twine>=6.1,<8"]
+
+[project.scripts]
+devdoctor = "devdoctor.cli:app"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["src/devdoctor"]
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = ["/src", "/tests", "/docs", "/examples", "/benchmarks", "/scripts", "/.github", "/README*", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/.gitignore", "/.pre-commit-config.yaml", "/mkdocs.yml", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+filterwarnings = ["error::ResourceWarning"]
+
+[tool.coverage.run]
+branch = true
+source = ["devdoctor"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["sqlglot.*", "referencing.*"]
+ignore_missing_imports = true

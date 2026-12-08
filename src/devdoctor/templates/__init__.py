@@ -1,0 +1,1 @@
+"""Starter configuration templates."""
