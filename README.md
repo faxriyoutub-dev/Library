@@ -37,3 +37,4 @@ Scans are offline and read-only by default. Explicit permissions gate live netwo
 Read the [CLI reference](docs/cli.md), [configuration guide](docs/configuration.md), [module details](docs/modules.md), [plugin guide](docs/plugins.md) or [Uzbek README](README.uz.md). See [releasing](docs/releasing.md) for TestPyPI and Trusted Publishing setup.
 
 [MIT License](LICENSE)
+"# Library" 
